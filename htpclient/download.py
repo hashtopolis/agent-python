@@ -4,6 +4,7 @@ from time import sleep
 import requests
 import sys
 import os
+import subprocess
 
 from htpclient.initialize import Initialize
 from htpclient.session import Session
@@ -46,5 +47,5 @@ class Download:
 
     @staticmethod
     def rsync(remote_path, local_path):
-        logging.info('getting file "%s" via rsync' % local_path.split('/')[-1])
-        os.system('rsync -avzP --partial %s %s' % (remote_path, local_path))
+        logging.info('getting file "%s" via rsync' % os.path.basename(str(local_path)))
+        subprocess.run(['rsync', '-avzP', '--partial', str(remote_path), str(local_path)])
